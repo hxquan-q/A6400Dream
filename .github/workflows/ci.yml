@@ -19,3 +19,5 @@ jobs:
         run: python3 -m unittest discover -p 'test_*.py' -v
       - name: 檢查公開檔案
         run: python3 tools/check_public_tree.py
+      - name: 檢查來源清單
+        run: python3 tools/check_source_manifest.py

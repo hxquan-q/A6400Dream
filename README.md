@@ -137,6 +137,7 @@ git clone https://github.com/PCIEARIA/A6400-Extra-Menu.git
 cd A6400-Extra-Menu
 python3 -m unittest discover -p 'test_*.py' -v
 python3 tools/check_public_tree.py
+python3 tools/check_source_manifest.py
 ```
 
 若要從本倉庫進行相機端交叉編譯、組裝套件並透過 `Sony-PMCA-RE` 部署到 A6400（FW 2.00），請閱讀 **[部署與操作規範](docs/部署與操作規範.md)**、**[編譯與目錄說明](docs/編譯與目錄.md)** 與 **[開發與架構細節](docs/開發與架構細節.md)**。
