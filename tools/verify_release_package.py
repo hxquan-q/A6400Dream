@@ -200,6 +200,17 @@ def read_sums(path):
     return rows
 
 
+def validate_internal_sums(package_root):
+    sums_path = package_root / 'SHA256SUMS.txt'
+    if not sums_path.is_file():
+        return 0
+    rows = read_sums(sums_path)
+    for rel, expected_sha in rows.items():
+        data = read_regular(package_root, rel)
+        require(digest(data) == expected_sha, f'{rel}: SHA256SUMS mismatch')
+    return len(rows)
+
+
 def validate_external_sums(input_path, sums_path):
     rows = read_sums(sums_path)
     input_sha = digest(input_path.read_bytes()) if input_path.is_file() else None
@@ -235,6 +246,7 @@ def verify(path, sums_path=None):
         files = validate_file_rows(package_dir, manifest)
         bootstrap_bytes = validate_bootstrap(package_dir, manifest)
         bundle_entries, tar_bytes = validate_boot_tar(package_dir, manifest)
+        sums_entries = validate_internal_sums(package_root)
         result = {
             'package_id': package_id,
             'package_root': str(package_root),
@@ -242,6 +254,7 @@ def verify(path, sums_path=None):
             'bootstrap_bytes': bootstrap_bytes,
             'bundle_entries': bundle_entries,
             'boot_tar_bytes': tar_bytes,
+            'sha256sums_entries': sums_entries,
         }
         if sums_path is not None:
             result['zip_checksum_row'] = validate_external_sums(path, sums_path)
@@ -266,7 +279,8 @@ def main(argv=None):
     else:
         print('RELEASE_PACKAGE_OK '
               f"package={result['package_id']} files={result['files_verified']} "
-              f"bundle_entries={result['bundle_entries']} boot_tar_bytes={result['boot_tar_bytes']}")
+              f"bundle_entries={result['bundle_entries']} boot_tar_bytes={result['boot_tar_bytes']} "
+              f"sha256sums_entries={result['sha256sums_entries']}")
     return 0
 
 

@@ -109,6 +109,28 @@ class ReleaseVerificationTests(unittest.TestCase):
             result = verifier.verify(package_root)
             self.assertEqual(result['files_verified'], 0)
             self.assertEqual(result['bundle_entries'], 3)
+            self.assertEqual(result['sha256sums_entries'], 0)
+
+    def test_internal_sha256sums_validate_release_files(self):
+        entries = {'core.bin': (b'core', 0o644)}
+        with tempfile.TemporaryDirectory() as td:
+            package_root = write_package(Path(td), entries, schema4=False)
+            readme = package_root / 'README-使用說明.txt'
+            readme.write_bytes('使用說明'.encode('utf-8'))
+            tool = package_root / 'tools' / 'demo.py'
+            tool.parent.mkdir()
+            tool.write_bytes(b'print("demo")\n')
+            rows = [
+                f'{sha(readme.read_bytes())}  {readme.name}',
+                f'{sha(tool.read_bytes())}  tools/demo.py',
+            ]
+            (package_root / 'SHA256SUMS.txt').write_text('\n'.join(rows) + '\n')
+            result = verifier.verify(package_root)
+            self.assertEqual(result['sha256sums_entries'], 2)
+
+            readme.write_bytes(b'tampered')
+            with self.assertRaises(verifier.PackageError):
+                verifier.verify(package_root)
 
     def test_corrupt_tar_fails_closed(self):
         entries = {'a6400-demo.elf': (b'demo elf', 0o755)}
