@@ -136,11 +136,52 @@ class ReleaseVerificationTests(unittest.TestCase):
             with self.assertRaises(verifier.PackageError):
                 verifier.verify(zip_path, sums)
 
-            evil_zip = root / 'evil.zip'
-            with zipfile.ZipFile(evil_zip, 'w') as archive:
-                archive.writestr('../evil', 'bad')
-            with self.assertRaises(verifier.PackageError):
-                verifier.verify(evil_zip)
+            for evil_name in ('../evil', '..\\evil'):
+                evil_zip = root / 'evil.zip'
+                with zipfile.ZipFile(evil_zip, 'w') as archive:
+                    archive.writestr(evil_name, 'bad')
+                with self.assertRaises(verifier.PackageError):
+                    verifier.verify(evil_zip)
+
+    def test_source_manifest_rejects_malformed_and_missing_rows(self):
+        data = b'print("demo")\n'
+        valid_sha = sha(data)
+        rows = [{
+            'path': 'test_demo.py',
+            'source_sha256': valid_sha,
+            'release_sha256': valid_sha,
+            'release_adjustments': [],
+        }]
+        old_root = check_source_manifest.ROOT
+        old_manifest = check_source_manifest.MANIFEST
+        old_tracked_files = check_source_manifest.tracked_files
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                (root / 'test_demo.py').write_bytes(data)
+                manifest_path = root / 'manifest.json'
+                check_source_manifest.ROOT = root
+                check_source_manifest.MANIFEST = manifest_path
+                check_source_manifest.tracked_files = lambda: {'test_demo.py', 'tools/extra.py'}
+
+                rows[0]['source_sha256'] = None
+                manifest_path.write_text(json.dumps({'format': 1, 'files': rows}))
+                errors = check_source_manifest.validate()
+                self.assertTrue(any('source_sha256 格式錯誤' in error for error in errors), errors)
+                self.assertTrue(any('tools/extra.py: 缺少 SOURCE_MANIFEST 項目' in error for error in errors), errors)
+
+                (root / 'tools').mkdir()
+                extra = b'print("extra")\n'
+                (root / 'tools' / 'extra.py').write_bytes(extra)
+                rows[0]['source_sha256'] = '0' * 64
+                manifest_path.write_text(json.dumps({'format': 1, 'files': rows}))
+                changed = check_source_manifest.update_manifest()
+                self.assertEqual(changed, ['test_demo.py', 'tools/extra.py'])
+                self.assertEqual(check_source_manifest.validate(), [])
+        finally:
+            check_source_manifest.ROOT = old_root
+            check_source_manifest.MANIFEST = old_manifest
+            check_source_manifest.tracked_files = old_tracked_files
 
 
 if __name__ == '__main__':

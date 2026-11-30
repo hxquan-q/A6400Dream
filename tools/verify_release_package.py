@@ -31,7 +31,8 @@ def require(condition, message):
 def safe_rel(path, label='path'):
     require(isinstance(path, str) and path, f'{label} must be a non-empty string')
     pure = PurePosixPath(path)
-    require(not pure.is_absolute() and '..' not in pure.parts,
+    require(not pure.is_absolute() and '..' not in pure.parts and '\\' not in path
+            and re.match(r'^[A-Za-z]:', path) is None,
             f'{label} must stay inside the package: {path}')
     return pure.as_posix()
 

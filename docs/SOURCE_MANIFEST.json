@@ -518,8 +518,8 @@
     },
     {
       "path": "test_release_verification.py",
-      "source_sha256": "12d9112e6cb628fbeddec579674a51e834794a03612c74ed3dc9cac95e391add",
-      "release_sha256": "12d9112e6cb628fbeddec579674a51e834794a03612c74ed3dc9cac95e391add",
+      "source_sha256": "bf63f91cd82598054a7fac7eb9ca99fe01c4296ec3bcb85d3fcbba40a11f2ea3",
+      "release_sha256": "bf63f91cd82598054a7fac7eb9ca99fe01c4296ec3bcb85d3fcbba40a11f2ea3",
       "release_adjustments": []
     },
     {
@@ -578,8 +578,8 @@
     },
     {
       "path": "tools/check_source_manifest.py",
-      "source_sha256": "fec316877d62e88ae20ce32414cdf3ccc2da68b40f5d583b778da241bc508d28",
-      "release_sha256": "fec316877d62e88ae20ce32414cdf3ccc2da68b40f5d583b778da241bc508d28",
+      "source_sha256": "f106bbd4ff135b9d9459fd1dbb5309bd63b9c29ea0bd06dd05e4494d59c3408b",
+      "release_sha256": "f106bbd4ff135b9d9459fd1dbb5309bd63b9c29ea0bd06dd05e4494d59c3408b",
       "release_adjustments": []
     },
     {
@@ -608,8 +608,8 @@
     },
     {
       "path": "tools/verify_release_package.py",
-      "source_sha256": "8b5335a71f24c58fd883808bcfe2554aa08dfb2bfde1fb887d882e4f5d947d9b",
-      "release_sha256": "8b5335a71f24c58fd883808bcfe2554aa08dfb2bfde1fb887d882e4f5d947d9b",
+      "source_sha256": "0a93d8654070a48d47e371e5dd9788ba8a8e2aab2572055baf2b3d44bd6fc993",
+      "release_sha256": "0a93d8654070a48d47e371e5dd9788ba8a8e2aab2572055baf2b3d44bd6fc993",
       "release_adjustments": []
     },
     {
