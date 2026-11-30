@@ -66,7 +66,7 @@
 
 > 使用內置 10 款膠片模擬的硬體 ISP 參數（`EC` 曲線 + `3×3` 色彩矩陣 + `FC` 曲線 + `5×9×9 RefAdr0` 3D LUT）對比呈現：`原廠關閉`、`Portra 400`、`CineStill 800T`、`Fuji Provia`、`Kodak Gold`、`Tri-X 400`、`Classic Chrome`、`Agfa Ultra 100`、`Polaroid 669`、`Fuji Acros`、`Polaroid PX680+`。
 
-![Sony ILCE-6400 內置 10 款膠片模擬全家福對比](docs/images/a6400-10films-family.png)
+![Sony ILCE-6400 內置 10 款膠片模擬全家福對比](docs/images/a6400-10films-family.jpg)
 
 ---
 
@@ -137,6 +137,7 @@ git clone https://github.com/PCIEARIA/A6400-Extra-Menu.git
 cd A6400-Extra-Menu
 python3 -m unittest discover -p 'test_*.py' -v
 python3 tools/check_public_tree.py
+python3 tools/check_source_manifest.py
 ```
 
 若要從本倉庫進行相機端交叉編譯、組裝套件並透過 `Sony-PMCA-RE` 部署到 A6400（FW 2.00），請閱讀 **[部署與操作規範](docs/部署與操作規範.md)**、**[編譯與目錄說明](docs/編譯與目錄.md)** 與 **[開發與架構細節](docs/開發與架構細節.md)**。

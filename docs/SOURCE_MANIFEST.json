@@ -517,6 +517,12 @@
       "release_adjustments": []
     },
     {
+      "path": "test_release_verification.py",
+      "source_sha256": "6ac65b642bc66d61698841724a5c2f0270c02e504aa153fdac1d80dc6ced4ff9",
+      "release_sha256": "6ac65b642bc66d61698841724a5c2f0270c02e504aa153fdac1d80dc6ced4ff9",
+      "release_adjustments": []
+    },
+    {
       "path": "test_sound_lite.py",
       "source_sha256": "3bd1163f0b7847346c0579a28455fd7abb60273ba8a230f75fec46b0439c6e2d",
       "release_sha256": "3bd1163f0b7847346c0579a28455fd7abb60273ba8a230f75fec46b0439c6e2d",
@@ -566,14 +572,20 @@
     },
     {
       "path": "tools/check_public_tree.py",
-      "source_sha256": "132efaee63f18994b029c6496eb2b079527d9f77a655d51c7e197cd1ac0116ac",
-      "release_sha256": "132efaee63f18994b029c6496eb2b079527d9f77a655d51c7e197cd1ac0116ac",
+      "source_sha256": "d6c03cc054e96cea30b1a62098cd6f8249aef5f0bdb729048ecddb5cbfa8352a",
+      "release_sha256": "d6c03cc054e96cea30b1a62098cd6f8249aef5f0bdb729048ecddb5cbfa8352a",
+      "release_adjustments": []
+    },
+    {
+      "path": "tools/check_source_manifest.py",
+      "source_sha256": "f106bbd4ff135b9d9459fd1dbb5309bd63b9c29ea0bd06dd05e4494d59c3408b",
+      "release_sha256": "f106bbd4ff135b9d9459fd1dbb5309bd63b9c29ea0bd06dd05e4494d59c3408b",
       "release_adjustments": []
     },
     {
       "path": "tools/convert_sound_to_pcm.ps1",
-      "source_sha256": "ef9dd7641f6a03a0a1b85be160979d3c68fa56e2cbd0efa2465556834b0f8ff2",
-      "release_sha256": "ef9dd7641f6a03a0a1b85be160979d3c68fa56e2cbd0efa2465556834b0f8ff2",
+      "source_sha256": "19eeecaadce131de79fc083e3d0a427d38a33ebf47b66d5f793b227f6fd16ba1",
+      "release_sha256": "19eeecaadce131de79fc083e3d0a427d38a33ebf47b66d5f793b227f6fd16ba1",
       "release_adjustments": []
     },
     {
@@ -592,6 +604,12 @@
       "path": "tools/usbipd_watch.cmd",
       "source_sha256": "b77196f20ae1e96dbc6782a118cf363cc482dd2c45310aa48f66088ddc0e7c03",
       "release_sha256": "b77196f20ae1e96dbc6782a118cf363cc482dd2c45310aa48f66088ddc0e7c03",
+      "release_adjustments": []
+    },
+    {
+      "path": "tools/verify_release_package.py",
+      "source_sha256": "3a4f94c800e3d3a99b865ab0972781c3f6c0fc9b4bb2e9b47a38328d55298864",
+      "release_sha256": "3a4f94c800e3d3a99b865ab0972781c3f6c0fc9b4bb2e9b47a38328d55298864",
       "release_adjustments": []
     },
     {
@@ -638,8 +656,8 @@
     },
     {
       "path": "vendor/picojpeg.h",
-      "source_sha256": "f0a247e2eac6ecb2d2c6f94d29b8f99eca4977c217e5d76ca1db9f4db162414c",
-      "release_sha256": "f0a247e2eac6ecb2d2c6f94d29b8f99eca4977c217e5d76ca1db9f4db162414c",
+      "source_sha256": "58e2a0f28f64d292d6e01f06ab582139933a95aed39df731c3d5804752d3ef11",
+      "release_sha256": "58e2a0f28f64d292d6e01f06ab582139933a95aed39df731c3d5804752d3ef11",
       "release_adjustments": []
     }
   ],

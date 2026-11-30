@@ -34,6 +34,8 @@ APPROVED_IMAGES = {
         '291da6ce909c0e9603a9afe049311f416b9c020ea2352a01eac5bfd50cb3f806',
     'docs/images/wechat-sponsor.jpg':
         '39dc7204c92354c44bc24b2cd011739d425c1e8c67f7216939f6b2594e613508',
+    'docs/images/a6400-10films-family.jpg':
+        'db92d16cb404ef0fa4526aa5c85056a575f6cffb2aaa6e66fe32e72809702ebc',
 }
 FORBIDDEN_SUFFIXES = {
     '.elf', '.so', '.dylib', '.o', '.a', '.bin', '.dump', '.req',
